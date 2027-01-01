@@ -1,0 +1,76 @@
+{
+  "name": "@shaonkabir8/http-guard",
+  "version": "1.0.0",
+  "description": "Zero-dependency modular HTTP security middleware for Express.js",
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "peerDependencies": {
+    "express": "^4.18.0 || ^5.0.0"
+  },
+  "peerDependenciesMeta": {
+    "express": {
+      "optional": true
+    }
+  },
+  "scripts": {
+    "build": "tsup",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage",
+    "prepack": "pnpm build",
+    "typecheck:examples": "tsc -p tsconfig.examples.json",
+    "verify:pack": "node scripts/verify-pack.mjs"
+  },
+  "keywords": [
+    "express",
+    "security",
+    "cors",
+    "headers",
+    "rate-limit",
+    "middleware"
+  ],
+  "author": "Shaon Kabir <shaonkabir98@gmail.com>",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/shaonkabir8/http-guard.git"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.6",
+    "@types/node": "20",
+    "@vitest/coverage-v8": "^4.1.12",
+    "express": "^5.3.0",
+    "express4": "npm:express@4",
+    "picomatch": "^4.0.7",
+    "tsup": "8",
+    "typescript": "5",
+    "vitest": "^4.1.12"
+  },
+  "pnpm": {
+    "overrides": {
+      "vite": ">=6.4.6",
+      "esbuild": ">=0.28.1",
+      "tinypool": ">=2.1.2",
+      "glob": ">=15.0.14",
+      "minimatch": ">=11.0.11"
+    }
+  }
+}
