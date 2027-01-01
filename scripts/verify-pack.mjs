@@ -45,7 +45,7 @@ run("npm", ["install", "--silent", tgz, "express@5", "@types/express@5", "typesc
 step("ESM import smoke");
 writeFileSync(
   join(consumer, "esm.mjs"),
-  `import { secure, cors, headers, rateLimit } from "@shaonkabir8/http-guard";
+  `import { secure, cors, headers, rateLimit } from "http-guard";
 if ([secure, cors, headers, rateLimit].some((f) => typeof f !== "function")) throw new Error("esm exports");
 console.log("esm ok");`,
 );
@@ -54,7 +54,7 @@ console.log(run("node", ["esm.mjs"], consumer).trim());
 step("CommonJS require smoke");
 writeFileSync(
   join(consumer, "cjs.cjs"),
-  `const { secure, cors, headers, rateLimit } = require("@shaonkabir8/http-guard");
+  `const { secure, cors, headers, rateLimit } = require("http-guard");
 if ([secure, cors, headers, rateLimit].some((f) => typeof f !== "function")) throw new Error("cjs exports");
 console.log("cjs ok");`,
 );
@@ -64,8 +64,8 @@ step("TypeScript declaration consumption (strict, compiled against the packed .d
 writeFileSync(
   join(consumer, "consumer.ts"),
   `import express from "express";
-import { secure, cors, headers, rateLimit } from "@shaonkabir8/http-guard";
-import type { SecureOptions, CorsOptions, HeadersOptions, RateLimitOptions } from "@shaonkabir8/http-guard";
+import { secure, cors, headers, rateLimit } from "http-guard";
+import type { SecureOptions, CorsOptions, HeadersOptions, RateLimitOptions } from "http-guard";
 import type { Request } from "express";
 
 const app = express();

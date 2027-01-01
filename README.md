@@ -1,4 +1,4 @@
-# @shaonkabir8/http-guard
+# http-guard
 
 Zero-dependency, modular HTTP security middleware for Express.js. It combines CORS protection,
 security headers and in-memory rate limiting behind one function, or lets you use each module on its
@@ -24,16 +24,16 @@ own.
 ## Installation
 
 ```bash
-pnpm add @shaonkabir8/http-guard
+pnpm add http-guard
 # or
-npm install @shaonkabir8/http-guard
+npm install http-guard
 ```
 
 ## Quick start
 
 ```ts
 import express from "express";
-import { secure } from "@shaonkabir8/http-guard";
+import { secure } from "http-guard";
 
 const app = express();
 app.use(secure());
@@ -47,7 +47,7 @@ requests per 60 seconds per client. CORS stays off until you configure origins.
 ## Unified API
 
 ```ts
-import { secure } from "@shaonkabir8/http-guard";
+import { secure } from "http-guard";
 
 app.use(
   secure({
@@ -73,7 +73,7 @@ first so preflight responses and rate-limit rejections also carry them.
 ## Standalone API
 
 ```ts
-import { cors, headers, rateLimit } from "@shaonkabir8/http-guard";
+import { cors, headers, rateLimit } from "http-guard";
 
 app.use(cors({ origin: "https://example.com" }));
 app.use(headers());
@@ -164,7 +164,7 @@ for v1.0.0.
 Configuration errors are thrown synchronously when a factory is called, so they surface at startup:
 
 ```ts
-import { ConfigurationError } from "@shaonkabir8/http-guard";
+import { ConfigurationError } from "http-guard";
 
 try {
   secure({ cors: { origin: true, credentials: true } });
@@ -182,7 +182,7 @@ Express through `next(err)`. Express's default error handler or your own handler
 Option types are exported and `satisfies` checks work:
 
 ```ts
-import type { CorsOptions, HeadersOptions, RateLimitOptions, SecureOptions } from "@shaonkabir8/http-guard";
+import type { CorsOptions, HeadersOptions, RateLimitOptions, SecureOptions } from "http-guard";
 
 const corsOptions = { origin: ["https://example.com"] } satisfies CorsOptions;
 ```
