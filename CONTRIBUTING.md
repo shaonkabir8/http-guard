@@ -1,6 +1,6 @@
 # Contributing
 
-Thanks for helping improve `@shaonkabir8/http-guard`. This is a security package, so changes are held
+Thanks for helping improve `http-guard`. This is a security package, so changes are held
 to a high bar: every behaviour change needs a test, and every security-relevant branch needs an
 explicit regression test.
 
