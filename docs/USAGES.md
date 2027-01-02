@@ -24,13 +24,13 @@ TypeScript definitions.
 Install the package:
 
 ``` bash
-pnpm add http-guard express
+pnpm add @shaonkabir8/http-guard express
 ```
 
 For an existing Express application where Express is already installed:
 
 ``` bash
-pnpm add http-guard
+pnpm add @shaonkabir8/http-guard
 ```
 
 ## 3. Basic Express Integration
@@ -41,7 +41,7 @@ package.
 
 ``` ts
 import express from 'express';
-import { secure } from 'http-guard';
+import { secure } from '@shaonkabir8/http-guard';
 
 const app = express();
 
@@ -75,7 +75,7 @@ Conceptual example:
 
 ``` ts
 import express from 'express';
-import { cors, headers, rateLimit } from 'http-guard';
+import { cors, headers, rateLimit } from '@shaonkabir8/http-guard';
 
 const app = express();
 
