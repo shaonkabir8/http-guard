@@ -12,7 +12,8 @@
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js",
       "require": "./dist/index.cjs"
-    }
+    },
+    "./package.json": "./package.json"
   },
   "files": [
     "dist",
@@ -36,7 +37,7 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:coverage": "vitest run --coverage",
-    "prepack": "pnpm build",
+    "prepack": "npm run build",
     "typecheck:examples": "tsc -p tsconfig.examples.json",
     "verify:pack": "node scripts/verify-pack.mjs"
   },
@@ -46,13 +47,27 @@
     "cors",
     "headers",
     "rate-limit",
-    "middleware"
+    "middleware",
+    "security-headers",
+    "rate-limiting",
+    "express-middleware",
+    "http-security",
+    "zero-dependency",
+    "nodejs"
   ],
   "author": "Shaon Kabir <shaonkabir98@gmail.com>",
+  "homepage": "https://http-guard.js.org/",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/shaonkabir8/http-guard.git"
   },
+  "bugs": {
+    "url": "https://github.com/shaonkabir8/http-guard/issues"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "sideEffects": false,
   "devDependencies": {
     "@types/express": "^5.0.6",
     "@types/node": "20",
