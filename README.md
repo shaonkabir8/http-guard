@@ -9,10 +9,10 @@
   </p>
 
   <p>
-    <a href="https://www.npmjs.com/package/http-guard">
+    <a href="https://www.npmjs.com/package/@shaonkabir8/http-guard">
       <img src="https://img.shields.io/npm/v/http-guard?style=flat-square&color=7c5cff&label=npm" alt="npm version" />
     </a>
-    <a href="https://www.npmjs.com/package/http-guard">
+    <a href="https://www.npmjs.com/package/@shaonkabir8/http-guard">
       <img src="https://img.shields.io/npm/dm/http-guard?style=flat-square&color=ec4899&label=downloads" alt="npm downloads" />
     </a>
     <a href="https://github.com/shaonkabir8/http-guard/blob/main/LICENSE">
@@ -93,10 +93,10 @@ Securing an Express application today typically requires stitching together **3 
 
 ```bash
 # Pick your package manager
-npm install http-guard
-pnpm add http-guard
-yarn add http-guard
-bun add http-guard
+npm install @shaonkabir8/http-guard
+pnpm add @shaonkabir8/http-guard
+yarn add @shaonkabir8/http-guard
+bun add @shaonkabir8/http-guard
 ```
 
 > **Requirements:** Node.js **20+** and **Express 4.18+ or Express 5**.
@@ -116,7 +116,7 @@ Protect your entire Express app with safe defaults in a single line:
 
 ```typescript
 import express from 'express';
-import { secure } from 'http-guard';
+import { secure } from '@shaonkabir8/http-guard';
 
 const app = express();
 
@@ -152,7 +152,7 @@ Use only what you need, exactly where you need it:
 
 ```typescript
 import express from 'express';
-import { cors, headers, rateLimit } from 'http-guard';
+import { cors, headers, rateLimit } from '@shaonkabir8/http-guard';
 
 const app = express();
 
@@ -261,7 +261,7 @@ Four factory functions and two robust error classes:
 ### Error Handling Example
 
 ```typescript
-import { secure, ConfigurationError } from 'http-guard';
+import { secure, ConfigurationError } from '@shaonkabir8/http-guard';
 
 try {
   secure({ cors: { origin: true, credentials: true } });
@@ -337,7 +337,7 @@ app.use(cors({ origin: 'https://app.example.com', credentials: true }));
 app.use(rateLimit({ windowMs: 60000, max: 100 }));
 
 // ✅ After — 1 package, 1 config, 0 runtime deps
-import { secure } from 'http-guard';
+import { secure } from '@shaonkabir8/http-guard';
 
 app.use(secure({
   cors: { origin: 'https://app.example.com', credentials: true },
@@ -349,15 +349,15 @@ app.use(secure({
 
 ```typescript
 // Just CORS
-import { cors } from 'http-guard';
+import { cors } from '@shaonkabir8/http-guard';
 app.use(cors({ origin: 'https://app.example.com', credentials: true }));
 
 // Just headers
-import { headers } from 'http-guard';
+import { headers } from '@shaonkabir8/http-guard';
 app.use(headers({ contentSecurityPolicy: true }));
 
 // Just rate limiting
-import { rateLimit } from 'http-guard';
+import { rateLimit } from '@shaonkabir8/http-guard';
 app.use(rateLimit({ windowMs: 60000, max: 100 }));
 ```
 
@@ -507,7 +507,7 @@ Contributions are welcome! Please read [`CONTRIBUTING.md`](./CONTRIBUTING.md) be
 
 - 🐛 **Bug reports** — open an issue with a minimal reproduction.
 - 💡 **Feature requests** — open an issue describing the use case before writing code.
-- 🔒 **Security issues** — please report privately via [`SECURITY.md`](./SECURITY.md) rather than opening a public issue.
+- 🔒 **Security issues** — please report privately via [`SECURITY.md`](./docs/security.md) rather than opening a public issue.
 - 📝 **Docs improvements** — PRs to this README are always welcome.
 
 ### Development
