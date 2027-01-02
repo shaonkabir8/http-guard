@@ -7,7 +7,7 @@
 app.use(require("cors")({ origin: "https://example.com", credentials: true }));
 
 // after
-import { cors } from "http-guard";
+import { cors } from "@shaonkabir8/http-guard";
 app.use(cors({ origin: "https://example.com", credentials: true }));
 ```
 
@@ -22,7 +22,7 @@ Differences to check:
 
 ```js
 // after
-import { headers } from "http-guard";
+import { headers } from "@shaonkabir8/http-guard";
 app.use(headers({ contentSecurityPolicy: true, strictTransportSecurity: true }));
 ```
 
@@ -37,7 +37,7 @@ Differences to check:
 
 ```js
 // after
-import { rateLimit } from "http-guard";
+import { rateLimit } from "@shaonkabir8/http-guard";
 app.use(rateLimit({ windowMs: 60_000, limit: 100 }));
 ```
 

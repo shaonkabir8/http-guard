@@ -1,5 +1,5 @@
 {
-  "name": "http-guard",
+  "name": "@shaonkabir8/http-guard",
   "version": "1.0.0",
   "description": "Zero-dependency modular HTTP security middleware for Express.js",
   "license": "MIT",

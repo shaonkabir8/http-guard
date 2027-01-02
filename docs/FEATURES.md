@@ -310,7 +310,7 @@ reporting must not unnecessarily block request processing.
 HTTP Guard must provide a unified middleware interface.
 
 ``` ts
-import { secure } from 'http-guard';
+import { secure } from '@shaonkabir8/http-guard';
 
 app.use(
   secure({
