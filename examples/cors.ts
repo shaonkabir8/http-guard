@@ -1,5 +1,5 @@
 import express from "express";
-import { cors } from "http-guard";
+import { cors } from "@shaonkabir8/http-guard";
 
 const app = express();
 
