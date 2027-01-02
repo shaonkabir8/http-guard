@@ -1,5 +1,5 @@
 import express from "express";
-import { rateLimit } from "http-guard";
+import { rateLimit } from "@shaonkabir8/http-guard";
 
 const app = express();
 
