@@ -23,15 +23,15 @@ The package is published as **`http-guard`**.
 Install HTTP Guard with your preferred package manager:
 
 ```bash
-pnpm add http-guard
+pnpm add @shaonkabir8/http-guard
 ```
 
 ```bash
-npm install http-guard
+npm install @shaonkabir8/http-guard
 ```
 
 ```bash
-yarn add http-guard
+yarn add @shaonkabir8/http-guard
 ```
 
 Install Express separately if it is not already part of your application:
@@ -48,7 +48,7 @@ Use the composed `secure()` middleware to enable the package's bundled security 
 
 ```ts
 import express from 'express';
-import { secure } from 'http-guard';
+import { secure } from '@shaonkabir8/http-guard';
 
 const app = express();
 
@@ -79,7 +79,7 @@ HTTP Guard also exposes focused middleware entry points:
 
 ```ts
 import express from 'express';
-import { cors, headers, rateLimit } from 'http-guard';
+import { cors, headers, rateLimit } from '@shaonkabir8/http-guard';
 
 const app = express();
 
