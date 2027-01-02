@@ -190,7 +190,7 @@ node --input-type=module -e "import('http-guard').then(m => console.log(Object.k
 Example CommonJS check, if the package exposes a `require` entry:
 
 ``` bash
-node -e "console.log(Object.keys(require('http-guard')))"
+node -e "console.log(Object.keys(require('@shaonkabir8/http-guard')))"
 ```
 
 These commands assume the package is installed or linked in the current
@@ -203,7 +203,7 @@ source-level imports.
 Create or use a consumer fixture that imports the built package:
 
 ``` ts
-import { secure, cors, headers, rateLimit } from 'http-guard';
+import { secure, cors, headers, rateLimit } from '@shaonkabir8/http-guard';
 
 void secure;
 void cors;
@@ -237,11 +237,13 @@ git diff --stat
 git diff
 ```
 
-Search for old package-name references when performing a package rename:
+Search for old package-name references when performing a package rename.
+Set `OLD_NAME` to the name being retired (for example the previous scope):
 
 ``` bash
+OLD_NAME='@old-scope/http-guard'
 grep -RIn --exclude-dir=node_modules --exclude-dir=dist --exclude-dir=.git \
-  '@shaonkabir8/http-guard' .
+  "$OLD_NAME" .
 ```
 
 A search returning no matches is expected only if the old name is no
@@ -251,15 +253,18 @@ longer intentionally referenced. Review any match before replacing it.
 
 When changing package references, first confirm the intended old and new
 names. A null-delimited search avoids common filename-splitting
-problems:
+problems. Set `OLD_NAME` and `NEW_NAME` before running. Escape any `.` or
+`/` characters in the names first, and do not run this against repository
+URLs or domains, which must keep their current values:
 
 ``` bash
-grep -rlZ '@shaonkabir8/http-guard' \
+OLD_NAME='@old-scope/http-guard'
+NEW_NAME='@shaonkabir8/http-guard'
+grep -rlZF "$OLD_NAME" \
   --exclude-dir=node_modules \
   --exclude-dir=dist \
   --exclude-dir=.git \
-  . | xargs -0 -r sed -i \
-  's#@shaonkabir8/http-guard#http-guard#g'
+  . | xargs -0 -r sed -i "s#$OLD_NAME#$NEW_NAME#g"
 ```
 
 Then inspect the diff and validate the package metadata:
