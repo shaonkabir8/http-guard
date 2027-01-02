@@ -1,5 +1,5 @@
 import express from "express";
-import { secure } from "http-guard";
+import { secure } from "@shaonkabir8/http-guard";
 
 const app = express();
 
